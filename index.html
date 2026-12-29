@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototipo académico de Ingeniería UAGro">
+  <title>Ingeniería UAGro | Portal estudiantil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main id="login-screen" class="login-screen">
+    <section class="login-card">
+      <div class="brand-mark">IU</div>
+      <p class="eyebrow">PORTAL ESTUDIANTIL</p>
+      <h1>Ingeniería <span>UAGro</span></h1>
+      <p class="muted">Tu vida universitaria, organizada en un solo lugar.</p>
+      <form id="login-form">
+        <label for="usuario">Matrícula o correo institucional</label>
+        <input id="usuario" type="text" placeholder="Ej. 20301234" autocomplete="username">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password">
+        <button class="btn primary full" type="submit">Ingresar <span>→</span></button>
+      </form>
+      <button class="text-button" id="forgot-link" type="button">¿Olvidaste tu contraseña?</button>
+      <p class="demo-note">Prototipo académico: puedes ingresar con cualquier dato.</p>
+    </section>
+  </main>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="inicio"><span class="brand-mark small">IU</span><span>Ingeniería <b>UAGro</b></span></a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav id="side-nav">
+        <button class="nav-item active" data-page="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-page="academico"><span>▤</span> Mi información académica</button>
+        <button class="nav-item" data-page="horario"><span>▦</span> Horario</button>
+        <button class="nav-item" data-page="agenda"><span>✓</span> Agenda y tareas</button>
+        <button class="nav-item" data-page="comunidad"><span>◎</span> Comunidad</button>
+        <button class="nav-item" data-page="recursos"><span>▣</span> Recursos educativos</button>
+        <button class="nav-item" data-page="perfil"><span>♙</span> Mi perfil</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-box"><b>¿Necesitas ayuda?</b><p>Consulta los recursos y avisos de tu comunidad.</p></div>
+        <button class="nav-item logout" id="logout"><span>↪</span> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
+        <div><span class="top-kicker">UNIVERSIDAD AUTÓNOMA DE GUERRERO</span><strong id="page-heading">Inicio</strong></div>
+        <div class="top-actions"><button class="icon-btn" id="notifications" aria-label="Notificaciones">♧<i></i></button><div class="user-chip"><div class="avatar">JP</div><div><b id="top-name">Juan Pérez</b><small>Estudiante</small></div></div></div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-inicio">
+          <div class="welcome-banner">
+            <div><p class="eyebrow light">PANEL DEL ESTUDIANTE</p><h1>¡Hola, <span id="welcome-name">Juan</span>! 👋</h1><p>Este es tu espacio para organizar y dar seguimiento a tu vida universitaria.</p><button class="btn white" data-page="academico">Consultar mi información <span>→</span></button></div>
+            <div class="banner-decoration">IU</div>
+          </div>
+          <div class="section-heading"><div><h2>Resumen académico</h2><p>Información general de tu semestre.</p></div><span class="pill">Semestre 7 · 2026</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue">▤</span><small>Materias inscritas</small><strong>6</strong><em>Semestre actual</em></article>
+            <article class="stat-card"><span class="stat-icon green">◷</span><small>Promedio general</small><strong>8.9</strong><em>Buen desempeño</em></article>
+            <article class="stat-card"><span class="stat-icon purple">✓</span><small>Tareas pendientes</small><strong id="pending-count">3</strong><em>Por completar</em></article>
+            <article class="stat-card"><span class="stat-icon orange">▦</span><small>Próximo examen</small><strong>12 Jun</strong><em>Administración de redes</em></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-title"><div><h3>Próximas actividades</h3><p>Lo que tienes en tu agenda.</p></div><button class="link-button" data-page="agenda">Ver agenda →</button></div><div id="home-tasks" class="task-list"></div></article>
+            <article class="panel"><div class="panel-title"><div><h3>Avisos importantes</h3><p>Información para estudiantes.</p></div></div><div class="notice"><span class="notice-dot"></span><div><b>Periodo de evaluaciones</b><p>Consulta las fechas de evaluación con tus docentes.</p><small>Comunicado académico</small></div></div><div class="notice"><span class="notice-dot gold"></span><div><b>Biblioteca digital</b><p>Ya puedes consultar materiales de apoyo en Recursos.</p><small>Servicios escolares</small></div></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-academico">
+          <div class="page-intro"><p class="eyebrow">MI UNIVERSIDAD</p><h1>Información académica</h1><p>Consulta tus datos escolares y el avance de tu trayectoria universitaria.</p></div>
+          <div class="profile-summary panel"><div class="avatar large">JP</div><div><h2>Juan Pérez López</h2><p>Ingeniería en Computación · Escuela Superior de Ingeniería</p><span class="pill">Estudiante activo</span></div></div>
+          <div class="info-grid">
+            <article class="panel info-card"><small>MATRÍCULA</small><h3>20301234</h3></article><article class="panel info-card"><small>SEMESTRE</small><h3>7.º semestre</h3></article><article class="panel info-card"><small>GRUPO</small><h3>“A”</h3></article><article class="panel info-card"><small>PROMEDIO</small><h3>8.9 / 10</h3></article>
+          </div>
+          <article class="panel"><div class="panel-title"><div><h3>Avance académico</h3><p>Progreso ilustrativo de la carrera.</p></div><b class="blue-text">70%</b></div><div class="progress"><span style="width:70%"></span></div><div class="progress-caption"><span>Inicio de carrera</span><span>Meta: concluir el plan de estudios</span></div></article>
+          <article class="panel table-panel"><h3>Materias del semestre</h3><div class="table-wrap"><table><thead><tr><th>Asignatura</th><th>Docente</th><th>Estado</th></tr></thead><tbody><tr><td>Administración de redes</td><td>Docente 1</td><td><span class="status in">En curso</span></td></tr><tr><td>Desarrollo de aplicaciones</td><td>Docente 2</td><td><span class="status in">En curso</span></td></tr><tr><td>Seguridad informática</td><td>Docente 3</td><td><span class="status in">En curso</span></td></tr><tr><td>Gestión de proyectos</td><td>Docente 4</td><td><span class="status in">En curso</span></td></tr></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-horario">
+          <div class="page-intro"><p class="eyebrow">ORGANIZACIÓN</p><h1>Mi horario</h1><p>Visualiza tus clases y organiza tus actividades de la semana.</p></div>
+          <div class="panel"><div class="panel-title"><div><h3>Horario semanal</h3><p>Ejemplo de distribución de clases.</p></div><span class="pill">Lunes – Viernes</span></div><div class="table-wrap"><table class="schedule"><thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr></thead><tbody>
+            <tr><th>08:00–09:00</th><td><span class="class blue-class">Redes</span></td><td><span class="class violet-class">Programación</span></td><td><span class="class blue-class">Redes</span></td><td><span class="class green-class">Bases de datos</span></td><td><span class="class violet-class">Programación</span></td></tr>
+            <tr><th>09:00–10:00</th><td><span class="class blue-class">Redes</span></td><td><span class="class violet-class">Programación</span></td><td><span class="class orange-class">Seguridad</span></td><td><span class="class green-class">Bases de datos</span></td><td><span class="class orange-class">Seguridad</span></td></tr>
+            <tr><th>10:00–11:00</th><td><span class="class green-class">Bases de datos</span></td><td><span class="class orange-class">Seguridad</span></td><td><span class="class green-class">Bases de datos</span></td><td><span class="class violet-class">Programación</span></td><td><span class="class blue-class">Redes</span></td></tr>
+            <tr><th>11:00–12:00</th><td><span class="class green-class">Bases de datos</span></td><td><span class="class orange-class">Seguridad</span></td><td><span class="class violet-class">Programación</span></td><td><span class="class violet-class">Programación</span></td><td><span class="class blue-class">Redes</span></td></tr>
+          </tbody></table></div><p class="table-note">Los horarios, asignaturas y aulas son datos ficticios para demostrar la interfaz.</p></div>
+        </section>
+
+        <section class="page" id="page-agenda">
+          <div class="page-intro"><p class="eyebrow">PLANIFICACIÓN PERSONAL</p><h1>Agenda y tareas</h1><p>Registra tus pendientes y marca las actividades que hayas terminado.</p></div>
+          <div class="agenda-layout"><article class="panel"><div class="panel-title"><div><h3>Mis pendientes</h3><p id="task-summary">3 actividades registradas</p></div><span class="pill">Semestre actual</span></div><div id="task-list" class="task-list"></div></article><article class="panel add-task"><h3>Agregar actividad</h3><p>Organiza tu siguiente entrega.</p><form id="task-form"><label for="task-title">Nombre de la actividad</label><input id="task-title" required maxlength="70" placeholder="Ej. Investigar protocolos TCP"><label for="task-date">Fecha de entrega</label><input id="task-date" type="date" required><button class="btn primary full" type="submit">+ Agregar tarea</button></form></article></div>
+        </section>
+
+        <section class="page" id="page-comunidad">
+          <div class="page-intro"><p class="eyebrow">APRENDIZAJE COLABORATIVO</p><h1>Comunidad estudiantil</h1><p>Un espacio para compartir dudas, ideas y proyectos con otros estudiantes.</p></div>
+          <div class="tabs"><button class="tab active" data-filter="todos">Todas</button><button class="tab" data-filter="pregunta">Preguntas</button><button class="tab" data-filter="proyecto">Proyectos</button></div>
+          <div class="community-grid" id="community-list">
+            <article class="panel post" data-type="pregunta"><div class="post-head"><div class="avatar">MR</div><div><b>María R.</b><small>Ingeniería en Computación · hace 2 h</small></div><span class="post-tag">Pregunta</span></div><h3>¿Alguien recomienda material para estudiar redes?</h3><p>Estoy repasando direccionamiento IP y subnetting. ¿Qué recursos les han servido?</p><button class="link-button reply-button">♡ 4 respuestas · Comentar</button></article>
+            <article class="panel post" data-type="proyecto"><div class="post-head"><div class="avatar violet">CL</div><div><b>Carlos L.</b><small>Ingeniería · hace 1 día</small></div><span class="post-tag project">Proyecto</span></div><h3>Propuesta: inventario con Python</h3><p>Estoy desarrollando un sistema sencillo para registrar productos y existencias. Busco compañeros para probarlo.</p><button class="link-button reply-button">♡ 7 respuestas · Comentar</button></article>
+            <article class="panel post" data-type="pregunta"><div class="post-head"><div class="avatar green">AG</div><div><b>Ana G.</b><small>Ingeniería · hace 2 días</small></div><span class="post-tag">Pregunta</span></div><h3>Consejos para organizar las entregas</h3><p>¿Cómo distribuyen su tiempo cuando coinciden varias actividades?</p><button class="link-button reply-button">♡ 2 respuestas · Comentar</button></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-recursos">
+          <div class="page-intro"><p class="eyebrow">CENTRO DE APRENDIZAJE</p><h1>Recursos educativos</h1><p>Material de apoyo organizado por áreas de conocimiento.</p></div>
+          <div class="resource-grid">
+            <article class="panel resource-card"><div class="resource-icon blue">⌘</div><span class="resource-type">PROGRAMACIÓN</span><h3>Fundamentos de Python</h3><p>Conceptos básicos, variables, condicionales, ciclos y funciones.</p><button class="link-button resource-info" data-title="Fundamentos de Python">Consultar recurso →</button></article>
+            <article class="panel resource-card"><div class="resource-icon green">▤</div><span class="resource-type">REDES</span><h3>Introducción a redes</h3><p>Modelo OSI, TCP/IP, direccionamiento y protocolos de comunicación.</p><button class="link-button resource-info" data-title="Introducción a redes">Consultar recurso →</button></article>
+            <article class="panel resource-card"><div class="resource-icon violet">◫</div><span class="resource-type">BASES DE DATOS</span><h3>SQL y modelado</h3><p>Consultas, tablas, relaciones y diseño de bases de datos.</p><button class="link-button resource-info" data-title="SQL y modelado">Consultar recurso →</button></article>
+            <article class="panel resource-card"><div class="resource-icon orange">▣</div><span class="resource-type">HERRAMIENTAS</span><h3>Guía de Linux</h3><p>Comandos esenciales, terminal y administración básica.</p><button class="link-button resource-info" data-title="Guía de Linux">Consultar recurso →</button></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-perfil">
+          <div class="page-intro"><p class="eyebrow">CUENTA DEL ESTUDIANTE</p><h1>Mi perfil</h1><p>Administra tu información personal y tus intereses.</p></div>
+          <div class="profile-layout"><article class="panel profile-card"><div class="avatar profile-avatar">JP</div><h2 id="profile-name">Juan Pérez López</h2><p>Estudiante de Ingeniería en Computación</p><span class="pill">Cuenta de demostración</span><div class="profile-divider"></div><div class="profile-detail"><span>✉</span><div><small>Correo</small><b>juan.perez@uagro.mx</b></div></div><div class="profile-detail"><span>⌖</span><div><small>Municipio</small><b>Zihuatanejo, Guerrero</b></div></div></article>
+            <article class="panel"><div class="panel-title"><div><h3>Información personal</h3><p>Datos de ejemplo editables.</p></div></div><form id="profile-form" class="profile-form"><label for="edit-name">Nombre completo</label><input id="edit-name" value="Juan Pérez López"><label for="edit-email">Correo electrónico</label><input id="edit-email" type="email" value="juan.perez@uagro.mx"><label for="edit-phone">Teléfono</label><input id="edit-phone" value="000 000 0000"><label for="edit-interests">Intereses académicos</label><textarea id="edit-interests" rows="3">Programación, redes, bases de datos y tecnología.</textarea><button class="btn primary" type="submit">Guardar cambios</button></form></article></div>
+        </section>
+      </div>
+      <footer>Prototipo académico · Universidad Autónoma de Guerrero · <span>Los datos mostrados son ilustrativos.</span></footer>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
